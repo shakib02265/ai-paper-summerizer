@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Paper Summarizer & Paraphraser</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg"></div>
+  <div class="container">
+    <h1>AI Paper Summarizer & Paraphraser</h1>
+    <p class="subtitle">
+      Upload PDFs or paste text to get smart summaries, highlights, key concepts, paraphrasing and PDF exports.
+    </p>
+
+    <div class="controls-row">
+      <div class="control">
+        <label for="lengthSelect">Summary length</label>
+        <select id="lengthSelect">
+          <option value="short">Short</option>
+          <option value="medium" selected>Medium</option>
+          <option value="long">Long</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>View mode</label>
+        <div class="toggle-row">
+          <input type="checkbox" id="simpleToggle" />
+          <label for="simpleToggle" class="toggle-label">Simple view (first 3 bullets)</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summarize PDF -->
+    <div class="card">
+      <h2>1. Summarize PDF</h2>
+      <form id="pdfForm">
+        <input type="file" id="pdfFile" accept="application/pdf" />
+        <button type="submit">Summarize PDF</button>
+      </form>
+      <p id="pdfInfo" class="small-text"></p>
+    </div>
+
+    <!-- Summarize Text -->
+    <div class="card">
+      <h2>2. Summarize Text</h2>
+      <form id="textForm">
+        <textarea id="inputText" rows="6" placeholder="Paste your paper or long article here..."></textarea>
+        <button type="submit">Summarize Text</button>
+      </form>
+    </div>
+
+    <!-- Paraphrase PDF (now comes first for paraphrase) -->
+    <div class="card">
+      <h2>3. Paraphrase PDF</h2>
+      <form id="paraPdfForm">
+        <input type="file" id="paraPdfFile" accept="application/pdf" />
+        <button type="submit">Paraphrase PDF (excerpt)</button>
+      </form>
+      <p id="paraPdfInfo" class="small-text"></p>
+    </div>
+
+    <!-- Paraphrase Text -->
+    <div class="card">
+      <h2>4. Paraphrase Text</h2>
+      <form id="paraForm">
+        <textarea id="paraInput" rows="4" placeholder="Enter a sentence or paragraph to paraphrase..."></textarea>
+        <button type="submit">Paraphrase Text</button>
+      </form>
+      <h3>Paraphrased Output</h3>
+      <pre id="paraOutput"></pre>
+      <button id="downloadParaBtn" class="secondary-btn hidden">Download Paraphrase as PDF</button>
+    </div>
+
+    <!-- Summary Output -->
+    <div class="card">
+      <h2 id="summaryTitle">Summary</h2>
+      <p id="stats" class="small-text"></p>
+
+      <h3>Bullet Points</h3>
+      <pre id="bullets"></pre>
+
+      <h3>Highlights</h3>
+      <ul id="highlights"></ul>
+
+      <h3>Key Concepts</h3>
+      <div id="keywords" class="tags"></div>
+
+      <h3>Section Summaries</h3>
+      <div id="sections"></div>
+
+      <h3>Summary Comparison</h3>
+      <div id="comparison"></div>
+
+      <h3>Word Cloud</h3>
+      <div id="wordCloud" class="tags"></div>
+
+      <button id="downloadSummaryBtn" class="primary-btn hidden">Download Summary as PDF</button>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+      <h2>History</h2>
+      <div id="history"></div>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <span class="loader-text">Processing with AI...</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

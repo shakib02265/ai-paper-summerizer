@@ -1,0 +1,346 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+/* Background */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #283046 0, #050816 60%, #02040b 100%);
+  color: #f4f5ff;
+}
+
+/* Slight abstract background glow */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(0, 255, 204, 0.09) 0, transparent 40%),
+              radial-gradient(circle at 80% 0%, rgba(255, 0, 204, 0.08) 0, transparent 45%),
+              radial-gradient(circle at 0% 100%, rgba(0, 102, 255, 0.08) 0, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Layout */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 18px 60px;
+}
+
+/* Typography */
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #c2c6ff;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 18px 0 8px;
+}
+
+h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Cards */
+.card {
+  background: rgba(9, 11, 23, 0.92);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(130, 160, 255, 0.18);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  border-color: rgba(90, 200, 255, 0.4);
+}
+
+/* Controls row */
+.controls-row {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.control {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #d9dfff;
+}
+
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(130, 160, 255, 0.4);
+  background: rgba(10, 13, 30, 0.9);
+  color: #e9ecff;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-label {
+  font-size: 0.88rem;
+  color: #cfd6ff;
+  cursor: pointer;
+}
+
+/* Form elements */
+textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 155, 255, 0.45);
+  padding: 10px 11px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  background: rgba(9, 11, 30, 0.95);
+  color: #f0f3ff;
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: #7c83b8;
+}
+
+input[type="file"] {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #d5dbff;
+}
+
+/* Buttons */
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Primary & secondary styles */
+button,
+.primary-btn {
+  background: linear-gradient(135deg, #4c6fff, #00e0ff);
+  color: #050818;
+  box-shadow: 0 0 18px rgba(0, 191, 255, 0.4);
+}
+
+button:hover,
+.primary-btn:hover {
+  background: linear-gradient(135deg, #355bff, #00bfff);
+  box-shadow: 0 0 24px rgba(0, 191, 255, 0.55);
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #ff7ad9, #ffb347);
+  color: #140313;
+  box-shadow: 0 0 18px rgba(255, 142, 209, 0.35);
+}
+
+.secondary-btn:hover {
+  background: linear-gradient(135deg, #ff63d0, #ff9a41);
+  box-shadow: 0 0 24px rgba(255, 142, 209, 0.55);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Preformatted blocks */
+pre {
+  background: rgba(18, 23, 45, 0.95);
+  border-radius: 10px;
+  border: 1px solid rgba(120, 145, 255, 0.35);
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  color: #eef1ff;
+}
+
+/* Tags & Word Cloud */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tag {
+  font-size: 0.78rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 0 0, #00f2ff 0, #0066ff 50%, #050816 100%);
+  color: #f9fbff;
+  border: 1px solid rgba(192, 225, 255, 0.5);
+}
+
+/* Highlights */
+ul {
+  padding-left: 18px;
+}
+
+ul li {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+/* Section blocks */
+.section-block {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(12, 16, 36, 0.98);
+  border: 1px solid rgba(110, 135, 255, 0.4);
+  margin-bottom: 10px;
+}
+
+/* Comparison blocks */
+.comparison-block {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: radial-gradient(circle at top left, rgba(0, 240, 255, 0.12), transparent 55%),
+              rgba(14, 16, 36, 0.98);
+  border: 1px solid rgba(120, 155, 255, 0.5);
+  margin-bottom: 9px;
+}
+
+.comparison-block h4 {
+  margin-bottom: 4px;
+}
+
+/* Small text & status */
+.small-text {
+  font-size: 0.82rem;
+  color: #aeb5ff;
+}
+
+.status {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #d7ddff;
+}
+
+/* Loader overlay */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.92));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.08);
+  border-top-color: #00f0ff;
+  border-right-color: #ff6fd8;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 10px;
+}
+
+.loader-text {
+  font-size: 0.95rem;
+  color: #e6ecff;
+}
+
+/* Spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== History ========== */
+
+.history-item {
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(110, 135, 255, 0.4);
+  background: rgba(12, 15, 32, 0.96);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.history-item:hover {
+  background: radial-gradient(circle at left, rgba(0, 242, 255, 0.14), transparent 55%),
+              rgba(12, 15, 32, 0.98);
+  border-color: rgba(138, 180, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.history-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #edf0ff;
+  margin-bottom: 3px;
+}
+
+.history-meta {
+  font-size: 0.78rem;
+  color: #a0a7ff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .controls-row {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
